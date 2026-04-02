@@ -1,0 +1,33 @@
+# ===============
+# PROJETO ADR (.NET & DOCKER)
+# ===============
+
+# Dados do experimento (Arquivos de Relatório gerados pelo C#, caso o Worker exporte)
+*.csv
+*.log
+
+# C# / .NET / Visual Studio
+bin/
+obj/
+TestResults/
+.vs/
+.vscode/
+
+# Configurações de usuário local
+*.user
+*.userprefs
+*.suo
+appsettings.Development.json
+appsettings.local.json
+
+# Build e Publish
+[Oo]ut/
+[Dd]ebug/
+[Rr]elease/
+
+# Docker Local
+.dockerignore
+
+# SO Files
+.DS_Store
+Thumbs.db

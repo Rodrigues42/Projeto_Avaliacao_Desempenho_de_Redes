@@ -1,0 +1,46 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: iot_rabbitmq
+    ports:
+      - "5672:5672" # Porta de comunicação (AMQP)
+      - "15672:15672" # Interface visual (Management UI)
+    networks:
+      - iot_network
+
+  gateway:
+    build:
+      context: ./Gateway
+      dockerfile: Dockerfile
+    container_name: iot_gateway
+    ports:
+      - "5000:8080" # O Cliente manda os dados para localhost:5000
+    environment:
+      - RabbitMqHost=rabbitmq
+    depends_on:
+      - rabbitmq
+    restart: on-failure
+    networks:
+      - iot_network
+
+  consumer:
+    build:
+      context: ./Consumer
+      dockerfile: Dockerfile
+    container_name: iot_consumer
+    environment:
+      - RabbitMqHost=rabbitmq
+    depends_on:
+      - rabbitmq
+    restart: on-failure
+    networks:
+      - iot_network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5' # GARGALO PROPOSITAL: Usa só meia CPU
+          memory: 256M # Limita a memória para forçar enfileiramento
+
+networks:
+  iot_network:
+    driver: bridge
